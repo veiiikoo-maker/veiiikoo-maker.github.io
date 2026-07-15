@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Xartwellix — C++ developer and reverse engineer. Low-level systems, binary analysis and native software."
+    />
+    <meta name="theme-color" content="#070809" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Xartwellix — C++ / Reverse Engineering" />
+    <meta
+      property="og:description"
+      content="I build native software, take binaries apart and turn complexity into systems I can control."
+    />
+    <meta property="og:url" content="https://veiiikoo-maker.github.io/" />
+    <title>Xartwellix — C++ / Reverse Engineering</title>
+    <link rel="canonical" href="https://veiiikoo-maker.github.io/" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <div class="boot-screen" aria-hidden="true">
+      <div class="boot-screen__inner">
+        <span class="boot-screen__mark">X//</span>
+        <div class="boot-screen__track"><span></span></div>
+        <p>INITIALIZING SYSTEM</p>
+      </div>
+    </div>
+
+    <div class="noise" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand magnetic" href="#top" aria-label="Xartwellix — наверх">
+        <span class="brand__symbol">X//</span>
+        <span class="brand__name">XARTWELLIX</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Основная навигация">
+        <a href="#about"><span>01</span><i data-i18n="nav.about">ОБО МНЕ</i></a>
+        <a href="#stack"><span>02</span><i data-i18n="nav.stack">СТЕК</i></a>
+        <a href="#process"><span>03</span><i data-i18n="nav.process">ПОДХОД</i></a>
+        <a href="#contact"><span>04</span><i data-i18n="nav.contact">КОНТАКТ</i></a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="lang-switch magnetic" type="button" aria-label="Switch language">
+          <span class="lang-switch__active">RU</span>
+          <span class="lang-switch__divider">/</span>
+          <span>EN</span>
+        </button>
+        <button class="menu-button" type="button" aria-label="Открыть меню" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="mobile-menu" aria-hidden="true">
+      <nav aria-label="Мобильная навигация">
+        <a href="#about"><span>01</span><b data-i18n="nav.about">ОБО МНЕ</b></a>
+        <a href="#stack"><span>02</span><b data-i18n="nav.stack">СТЕК</b></a>
+        <a href="#process"><span>03</span><b data-i18n="nav.process">ПОДХОД</b></a>
+        <a href="#contact"><span>04</span><b data-i18n="nav.contact">КОНТАКТ</b></a>
+      </nav>
+      <p>CPP // RE // LOW LEVEL</p>
+    </div>
+
+    <main>
+      <section class="hero" id="top">
+        <canvas id="signal-field" aria-hidden="true"></canvas>
+        <div class="hero__halo" aria-hidden="true"></div>
+        <div class="hero__coordinates mono" aria-hidden="true">
+          <span>ARCH // x86_64</span>
+          <span>PTR // 64-BIT</span>
+        </div>
+
+        <div class="hero__content">
+          <div class="hero__eyebrow reveal">
+            <span class="status-led"></span>
+            <span data-i18n="hero.eyebrow">СИСТЕМЫ В СЕТИ // ГОТОВ К СЛОЖНОМУ</span>
+          </div>
+
+          <h1 class="hero__title reveal" data-text="XARTWELLIX">
+            <span>XART</span><span>WELLIX</span>
+          </h1>
+
+          <div class="hero__role reveal">
+            <span>C++ DEVELOPER</span>
+            <i></i>
+            <span>REVERSE ENGINEER</span>
+          </div>
+
+          <p class="hero__intro reveal" data-i18n="hero.intro">
+            Разбираю сложные системы до байта. Пишу быстрый нативный код и превращаю
+            неизвестное в то, чем можно управлять.
+          </p>
+
+          <div class="hero__actions reveal">
+            <a class="button button--primary magnetic" href="#about">
+              <span data-i18n="hero.explore">ИССЛЕДОВАТЬ</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M8 2v11M3.5 9.5 8 14l4.5-4.5" />
+              </svg>
+            </a>
+            <a
+              class="button button--ghost magnetic"
+              href="https://github.com/veiiikoo-maker"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span>GITHUB</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M5 3h8v8M13 3 3 13" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal" aria-label="C++ code preview">
+          <div class="code-orbit code-orbit--outer" aria-hidden="true"></div>
+          <div class="code-orbit code-orbit--inner" aria-hidden="true"></div>
+          <div class="code-card">
+            <div class="code-card__top">
+              <div class="window-dots"><i></i><i></i><i></i></div>
+              <span class="mono">xartwellix.cpp</span>
+              <span class="code-card__state mono">● LIVE</span>
+            </div>
+            <pre><code><span class="code-dim">01</span>  <span class="code-pink">namespace</span> xart {
+<span class="code-dim">02</span>
+<span class="code-dim">03</span>  <span class="code-pink">class</span> <span class="code-green">Reverser</span> <span class="code-pink">final</span> {
+<span class="code-dim">04</span>   <span class="code-pink">public</span>:
+<span class="code-dim">05</span>    <span class="code-blue">auto</span> understand(Binary target)
+<span class="code-dim">06</span>      -&gt; Result {
+<span class="code-dim">07</span>      <span class="code-pink">return</span> decompile(target)
+<span class="code-dim">08</span>        .trace()
+<span class="code-dim">09</span>        .rebuild();
+<span class="code-dim">10</span>    }
+<span class="code-dim">11</span>  };
+<span class="code-dim">12</span>
+<span class="code-dim">13</span>  } <span class="code-comment">// namespace xart</span></code></pre>
+            <div class="code-card__footer mono">
+              <span>C++23</span>
+              <span>UTF-8</span>
+              <span>Ln 9, Col 19</span>
+            </div>
+          </div>
+          <div class="visual-tag visual-tag--one mono">0x58 0x41 0x52 0x54</div>
+          <div class="visual-tag visual-tag--two mono">NO BLACK BOXES</div>
+        </div>
+
+        <div class="hero__scroll mono">
+          <span data-i18n="hero.scroll">СКРОЛЛ</span>
+          <i></i>
+        </div>
+
+        <div class="hero__meta mono">
+          <div><small>CORE</small><b>C++23</b></div>
+          <div><small>FOCUS</small><b>LOW-LEVEL</b></div>
+          <div><small>MODE</small><b>BUILD / BREAK</b></div>
+          <div><small>STATUS</small><b class="online" data-i18n="hero.status">НА СВЯЗИ</b></div>
+        </div>
+      </section>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker__track">
+          <span>C++</span><i>✦</i><span>ASSEMBLY</span><i>✦</i><span>REVERSE ENGINEERING</span><i>✦</i>
+          <span>WINAPI</span><i>✦</i><span>BINARY ANALYSIS</span><i>✦</i><span>RUST</span><i>✦</i>
+          <span>C++</span><i>✦</i><span>ASSEMBLY</span><i>✦</i><span>REVERSE ENGINEERING</span><i>✦</i>
+          <span>WINAPI</span><i>✦</i><span>BINARY ANALYSIS</span><i>✦</i><span>RUST</span><i>✦</i>
+        </div>
+      </div>
+
+      <section class="section about" id="about">
+        <div class="section-label reveal">
+          <span>01</span>
+          <p data-i18n="about.label">ОБО МНЕ</p>
+          <i></i>
+          <small>WHO_AM_I</small>
+        </div>
+
+        <div class="about__grid">
+          <h2 class="display-heading reveal">
+            <span data-i18n="about.heading1">Я НЕ ПРОСТО ПИШУ КОД.</span>
+            <em data-i18n="about.heading2">Я ВЫЯСНЯЮ, КАК ОН РАБОТАЕТ.</em>
+          </h2>
+
+          <div class="about__copy reveal">
+            <p data-i18n="about.text1">
+              Я — Xartwellix. Разработчик, которому тесно на поверхности. Моя территория —
+              нативные приложения, устройство памяти, машинный код и логика, спрятанная
+              внутри бинарников.
+            </p>
+            <p data-i18n="about.text2">
+              Люблю задачи без готовой инструкции: исследовать, восстановить картину,
+              найти слабое место и собрать решение, которое работает точно и быстро.
+            </p>
+          </div>
+
+          <div class="about__signature reveal" aria-hidden="true">
+            <svg viewBox="0 0 380 130">
+              <path d="M14 97C48 8 62 119 101 57c30-49 29 60 67 17 25-29 28 21 52 0 28-25 43 7 76-25 18-17 26-24 70-34" />
+            </svg>
+            <span>— XARTWELLIX</span>
+          </div>
+
+          <div class="about__principles">
+            <article class="principle reveal">
+              <span class="mono">[ 01 ]</span>
+              <div>
+                <h3 data-i18n="about.p1title">КОНТРОЛЬ</h3>
+                <p data-i18n="about.p1text">Понимать каждый слой системы, а не надеяться на магию.</p>
+              </div>
+            </article>
+            <article class="principle reveal">
+              <span class="mono">[ 02 ]</span>
+              <div>
+                <h3 data-i18n="about.p2title">ТОЧНОСТЬ</h3>
+                <p data-i18n="about.p2text">Данные и поведение важнее догадок и красивых теорий.</p>
+              </div>
+            </article>
+            <article class="principle reveal">
+              <span class="mono">[ 03 ]</span>
+              <div>
+                <h3 data-i18n="about.p3title">СКОРОСТЬ</h3>
+                <p data-i18n="about.p3text">Производительность — свойство архитектуры, а не финальный патч.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section stack" id="stack">
+        <div class="section-label reveal">
+          <span>02</span>
+          <p data-i18n="stack.label">ТЕХНИЧЕСКИЙ АРСЕНАЛ</p>
+          <i></i>
+          <small>LOADOUT</small>
+        </div>
+
+        <div class="stack__heading">
+          <h2 class="display-heading reveal">
+            <span data-i18n="stack.heading1">ИНСТРУМЕНТЫ ВЫБИРАЮТСЯ</span>
+            <em data-i18n="stack.heading2">ПОД ЗАДАЧУ.</em>
+          </h2>
+          <p class="stack__intro reveal" data-i18n="stack.intro">
+            Основа — C++. Остальное подключается там, где делает решение яснее, быстрее и надёжнее.
+          </p>
+        </div>
+
+        <div class="tech-grid">
+          <article class="tech-card tech-card--primary reveal">
+            <div class="tech-card__index mono">LANG_00 / PRIMARY</div>
+            <div class="tech-card__main">
+              <span class="tech-card__glyph">C++</span>
+              <div>
+                <h3>C++</h3>
+                <p>CORE LANGUAGE</p>
+              </div>
+            </div>
+            <div class="tech-card__tags">
+              <span>MODERN C++</span><span>STL</span><span>WINAPI</span><span>CMAKE</span><span>SIMD</span>
+            </div>
+            <div class="tech-card__signal" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </article>
+
+          <article class="tech-card reveal">
+            <div class="tech-card__index mono">LANG_01</div>
+            <div class="tech-card__main">
+              <span class="tech-card__glyph">ASM</span>
+              <div><h3>Assembly</h3><p>x86 / x64</p></div>
+            </div>
+            <div class="tech-card__tags"><span>DISASSEMBLY</span><span>INSTRUCTIONS</span></div>
+          </article>
+
+          <article class="tech-card reveal">
+            <div class="tech-card__index mono">LANG_02</div>
+            <div class="tech-card__main">
+              <span class="tech-card__glyph">C</span>
+              <div><h3>C</h3><p>SYSTEMS</p></div>
+            </div>
+            <div class="tech-card__tags"><span>MEMORY</span><span>NATIVE API</span></div>
+          </article>
+
+          <article class="tech-card reveal">
+            <div class="tech-card__index mono">LANG_03</div>
+            <div class="tech-card__main">
+              <span class="tech-card__glyph">RS</span>
+              <div><h3>Rust</h3><p>SAFE LOW-LEVEL</p></div>
+            </div>
+            <div class="tech-card__tags"><span>OWNERSHIP</span><span>TOOLING</span></div>
+          </article>
+
+          <article class="tech-card reveal">
+            <div class="tech-card__index mono">LANG_04</div>
+            <div class="tech-card__main">
+              <span class="tech-card__glyph">PY</span>
+              <div><h3>Python</h3><p>AUTOMATION</p></div>
+            </div>
+            <div class="tech-card__tags"><span>SCRIPTS</span><span>ANALYSIS</span></div>
+          </article>
+
+          <article class="tech-card reveal">
+            <div class="tech-card__index mono">LANG_05</div>
+            <div class="tech-card__main">
+              <span class="tech-card__glyph">C#</span>
+              <div><h3>C#</h3><p>.NET</p></div>
+            </div>
+            <div class="tech-card__tags"><span>DESKTOP</span><span>TOOLS</span></div>
+          </article>
+
+          <article class="tech-card reveal">
+            <div class="tech-card__index mono">LANG_06</div>
+            <div class="tech-card__main">
+              <span class="tech-card__glyph">JS</span>
+              <div><h3>JavaScript</h3><p>INTERFACES</p></div>
+            </div>
+            <div class="tech-card__tags"><span>WEB</span><span>NODE</span></div>
+          </article>
+
+          <article class="tech-card reveal">
+            <div class="tech-card__index mono">LANG_07</div>
+            <div class="tech-card__main">
+              <span class="tech-card__glyph">LUA</span>
+              <div><h3>Lua</h3><p>EMBEDDED</p></div>
+            </div>
+            <div class="tech-card__tags"><span>SCRIPTING</span><span>EXTENSIONS</span></div>
+          </article>
+        </div>
+
+        <div class="toolbelt reveal">
+          <span class="mono" data-i18n="stack.tools">ИНСТРУМЕНТЫ</span>
+          <div>
+            <i>IDA</i><i>Ghidra</i><i>x64dbg</i><i>Visual Studio</i><i>Git</i><i>CMake</i><i>WinDbg</i><i>Docker</i>
+          </div>
+        </div>
+      </section>
+
+      <section class="section process" id="process">
+        <div class="section-label reveal">
+          <span>03</span>
+          <p data-i18n="process.label">ПРОТОКОЛ РАБОТЫ</p>
+          <i></i>
+          <small>METHOD</small>
+        </div>
+
+        <div class="process__grid">
+          <div>
+            <h2 class="display-heading reveal">
+              <span data-i18n="process.heading1">СЛОЖНОСТЬ —</span>
+              <em data-i18n="process.heading2">ЭТО ПРОСТО СЛОИ.</em>
+            </h2>
+            <p class="process__intro reveal" data-i18n="process.intro">
+              Любую непрозрачную систему можно понять, если последовательно убрать шум и
+              проверить каждую гипотезу.
+            </p>
+
+            <div class="process-list">
+              <article class="process-step reveal is-active" data-step="0">
+                <span class="mono">01</span>
+                <div>
+                  <h3 data-i18n="process.s1title">ДЕКОНСТРУКЦИЯ</h3>
+                  <p data-i18n="process.s1text">Размечаю границы системы, зависимости и наблюдаемое поведение.</p>
+                </div>
+                <i>↗</i>
+              </article>
+              <article class="process-step reveal" data-step="1">
+                <span class="mono">02</span>
+                <div>
+                  <h3 data-i18n="process.s2title">ТРАССИРОВКА</h3>
+                  <p data-i18n="process.s2text">Слежу за потоком данных и управления до точки, где всё становится ясно.</p>
+                </div>
+                <i>↗</i>
+              </article>
+              <article class="process-step reveal" data-step="2">
+                <span class="mono">03</span>
+                <div>
+                  <h3 data-i18n="process.s3title">РЕКОНСТРУКЦИЯ</h3>
+                  <p data-i18n="process.s3text">Собираю чистую модель и превращаю выводы в работающий код.</p>
+                </div>
+                <i>↗</i>
+              </article>
+              <article class="process-step reveal" data-step="3">
+                <span class="mono">04</span>
+                <div>
+                  <h3 data-i18n="process.s4title">ОПТИМИЗАЦИЯ</h3>
+                  <p data-i18n="process.s4text">Профилирую, убираю лишнее и проверяю результат под нагрузкой.</p>
+                </div>
+                <i>↗</i>
+              </article>
+            </div>
+          </div>
+
+          <div class="diagnostic reveal">
+            <div class="diagnostic__header mono">
+              <span>DIAGNOSTIC_CONSOLE</span>
+              <div><i></i><i></i><i></i></div>
+            </div>
+            <div class="diagnostic__radar" aria-hidden="true">
+              <div class="radar__ring radar__ring--one"></div>
+              <div class="radar__ring radar__ring--two"></div>
+              <div class="radar__ring radar__ring--three"></div>
+              <div class="radar__cross radar__cross--x"></div>
+              <div class="radar__cross radar__cross--y"></div>
+              <div class="radar__beam"></div>
+              <i class="radar__point radar__point--one"></i>
+              <i class="radar__point radar__point--two"></i>
+              <span class="radar__target">X</span>
+            </div>
+            <div class="diagnostic__log mono" aria-live="polite">
+              <p><span>00:01</span> Loading target architecture...</p>
+              <p><span>00:02</span> Mapping memory segments...</p>
+              <p><span>00:03</span> Resolving control flow...</p>
+              <p class="log-success"><span>00:04</span> Structure recovered successfully.</p>
+              <p class="terminal-line"><b>&gt;</b> <span class="typed-command"></span><i></i></p>
+            </div>
+            <div class="diagnostic__footer mono">
+              <span>ARCH: x86_64</span>
+              <span>STATE: <b>READY</b></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" id="contact">
+        <div class="contact__grid" aria-hidden="true"></div>
+        <div class="contact__orb" aria-hidden="true"></div>
+        <div class="section-label section-label--light reveal">
+          <span>04</span>
+          <p data-i18n="contact.label">УСТАНОВИТЬ СОЕДИНЕНИЕ</p>
+          <i></i>
+          <small>CONTACT</small>
+        </div>
+        <div class="contact__content">
+          <p class="contact__eyebrow mono reveal" data-i18n="contact.eyebrow">
+            ЕСТЬ ЗАДАЧА, КОТОРАЯ НЕ ДАЁТ ПОКОЯ?
+          </p>
+          <h2 class="reveal">
+            <span data-i18n="contact.heading1">ДАВАЙ РАЗБЕРЁМ</span>
+            <em data-i18n="contact.heading2">ЕЁ ПО БАЙТАМ.</em>
+          </h2>
+          <p class="contact__copy reveal" data-i18n="contact.text">
+            Нативная разработка, исследование бинарников или инструмент, которого ещё нет.
+            Начнём с сути.
+          </p>
+          <div class="contact__actions reveal">
+            <a
+              class="button button--dark magnetic"
+              href="https://github.com/veiiikoo-maker"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span data-i18n="contact.github">ОТКРЫТЬ GITHUB</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3 3 13" /></svg>
+            </a>
+            <button class="copy-handle magnetic" type="button" data-copy="veiiikoo-maker">
+              <span class="copy-handle__label">@veiiikoo-maker</span>
+              <span class="copy-handle__hint mono" data-i18n="contact.copy">КОПИРОВАТЬ НИК</span>
+            </button>
+          </div>
+        </div>
+        <div class="contact__code mono" aria-hidden="true">
+          <span>01011000</span><span>01000001</span><span>01010010</span><span>01010100</span>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand" href="#top"><span class="brand__symbol">X//</span><span class="brand__name">XARTWELLIX</span></a>
+      <p class="mono">C++ DEVELOPER // REVERSE ENGINEER</p>
+      <p class="mono">© <span id="year"></span> XARTWELLIX</p>
+    </footer>
+
+    <noscript>
+      <style>
+        .boot-screen { display: none; }
+        .reveal { opacity: 1; transform: none; }
+      </style>
+    </noscript>
+    <script src="./script.js"></script>
+  </body>
+</html>
